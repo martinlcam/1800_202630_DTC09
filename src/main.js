@@ -21,86 +21,16 @@ import {
 // ** setDoc: creates or overwrites a document
 // ** arrayUnion / arrayRemove: add or remove a value in an array field
 // ** deleteDoc: deletes a document
-// (addDoc is missing from this list. See bug 1.)
 
 let currentUser = null;
 // Holds the logged-in Firebase user. null until Firebase Auth reports back.
 
 // seeding default tips
 
-// Write tips to Firestore
-function addTipData() {
-  const tipsRef = collection(db, 'tips'); // ** Points at the "tips" collection
-  // ** (write) creates one new tip document with an auto-generated ID.
-  // The same call repeats for tip2 to tip8 with different text. The `code` field
-  // (tip1...tip8) is what later picks the image file ./images/tip1.jpg etc.
-  // They aren't awaited, so all eight writes fire at once.
-  addDoc(tipsRef, {
-    code: 'tip1',
-    name: 'Check Image Details',
-    category: 'Image',
-    type: 'AI',
-    details: 'Look for blurry edges, distorted objects, unusual fingers, or unnatural lighting.',
-  });
-  addDoc(tipsRef, {
-    code: 'tip2',
-    name: 'Verify the Image Source',
-    category: 'Image',
-    type: 'AI',
-    details: 'Check whether the image comes from a trusted website or reliable source.',
-  });
-  addDoc(tipsRef, {
-    code: 'tip3',
-    name: 'Caught in an image scam?',
-    category: 'Image',
-    type: 'AI',
-    details:
-      'Save evidence, Check images, protect yourself, Stop payments, Report it, Spread awareness.',
-  });
-  addDoc(tipsRef, {
-    code: 'tip4',
-    name: 'Reverse Image Search',
-    category: 'Image',
-    type: 'AI',
-    details:
-      'Use reverse image search to find the original image and check where it was published.',
-  });
-  addDoc(tipsRef, {
-    code: 'tip5',
-    name: 'Protect your photos',
-    category: 'Image',
-    type: 'Phishing/Scams',
-    details:
-      'Be careful when sharing personal photos online. Scammers may copy, edit, or misuse your images without permission. Review your privacy settings and limit who can access your photos.',
-  });
-  addDoc(tipsRef, {
-    code: 'tip6',
-    name: 'Recognize Fake profiles',
-    category: 'Image',
-    type: 'Social Media',
-    details:
-      "Be cautious of accounts with stolen photos, very few posts, suspicious usernames, or inconsistent information. Verify the person's identity before trusting them.",
-  });
-  addDoc(tipsRef, {
-    code: 'tip7',
-    name: 'Report Suspicious images',
-    category: 'Image',
-    type: 'Social Media',
-    details:
-      'If you discover a suspicious image, fake profile, or image scam, report iyt to the platform. Save evidence before blocking the account. Report can help protect other people too',
-  });
-  addDoc(tipsRef, {
-    code: 'tip8',
-    name: 'Do not Trust Images Immediately',
-    category: 'Image',
-    type: 'Phishing/Scams',
-    details: 'Pause and verify before believing, sharing, or acting on an image.',
-  });
-}
-
 // Seeds the "tips" collection with initial data if it is empty
-async function seedHikes() {
-  // Name left over from the hikes project; it seeds tips.
+async function seedTips() {
+
+  // Seed tips
   const tipsRef = collection(db, 'tips'); // ** Points at "tips"
   const querySnapshot = await getDocs(tipsRef);
   // ** (read) downloads every document in "tips" just to check if any exist.
@@ -108,13 +38,12 @@ async function seedHikes() {
   if (querySnapshot.empty) {
     // ** True only if the collection has zero documents
     console.log('Tips collection is empty. Seeding data...');
-    addTipData(); // ** Writes the eight default tips
   } else {
     console.log('Tips collection already contains data. Skipping seed.');
   }
 }
 
-seedHikes();
+seedTips();
 // Runs immediately when the file loads, before onAuthReady, so before login is known.
 
 // page helpers

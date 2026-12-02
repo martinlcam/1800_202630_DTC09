@@ -21,7 +21,7 @@ import {
 } from 'firebase/firestore';
 
 import { updateProfile } from 'firebase/auth';
-// 🔥 FIREBASE AUTH (not Firestore): changes the Auth user's displayName
+// ** FIREBASE AUTH (not Firestore): changes the Auth user's displayName
 
 const fields = ['name', 'country', 'school', 'bio'];
 // The profile fields stored in Firestore. Each matches an input id (nameInput, countryInput...).

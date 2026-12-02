@@ -110,6 +110,7 @@ function renderStarRow(container, value) {
 
 function paintRateStars(n) {
   // fills the first n clickable stars and empties the rest (no Firebase)
+
   document.querySelectorAll('#rateStars i').forEach((star, index) => {
     const filled = index < n; // checks if the star should be filled
     star.classList.toggle('bi-star-fill', filled); // add or remove the filled class
@@ -127,9 +128,11 @@ async function loadRatings() {
     myRating = 0; // reset, then look for this user's own rating
     snap.forEach((ratingDoc) => {
       // Loop over each rating document
+
       const r = ratingDoc.data(); // ** The document's fields (tipId, userID, rating, timestamp)
       total += r.rating; // Add to sum
       count++; // Count it
+
       if (currentUser && r.userID === currentUser.uid) myRating = r.rating;
       // The document's userID matches the logged-in user: this is their own rating
     });
@@ -151,6 +154,7 @@ async function setupRating() {
 
   for (let value = 1; value <= 5; value++) {
     // Build stars worth 1 to 5
+
     const star = document.createElement('i');
     star.className = 'bi bi-star'; // Start empty
     star.setAttribute('role', 'button'); // Accessibility: acts like a button
@@ -163,13 +167,16 @@ async function setupRating() {
 
     star.addEventListener('click', async () => {
       // Clicking a star
+
       const ratingRef = doc(db, 'ratings', `${tipId}_${currentUser.uid}`);
       // ** Reference to ONE document with a fixed ID "<tipId>_<uid>". This is what limits
       // ** each user to one rating per tip: rating again overwrites the same document.
+
       try {
         if (value === myRating) {
           await deleteDoc(ratingRef);
           // ** (delete) clicking your current rating again removes your rating document
+
         } else {
           await setDoc(ratingRef, {
             tipId: tipId, // Which tip
@@ -177,6 +184,7 @@ async function setupRating() {
             rating: value, // 1 to 5
             timestamp: serverTimestamp(), // ** Server fills in the time
           });
+
           // ** (write) creates or overwrites that user's rating document
         }
         await loadRatings(); // Re-read from Firestore so average and count are fresh
@@ -195,6 +203,7 @@ async function setupRating() {
 
 // Fetch the tip and display its name and image
 function renderBadges(container, items) {
+
   // Draws coloured tag pills like [Image] [AI] (no Firebase)
   container.innerHTML = '';
   items
@@ -249,6 +258,7 @@ async function displayTipInfo() {
 
       document.getElementById('viewCount').textContent = (tip.views || 0) + 1;
       // Shows the old count + 1 locally (no second read)
+
     } else {
       document.getElementById('tipName').textContent = 'Tip not found.'; // No such document
     }
@@ -403,7 +413,7 @@ async function displayComments() {
       }
 
       const date = data.timestamp ? data.timestamp.toDate().toLocaleDateString() : 'just now';
-      // 🔥 toDate() converts the Firestore Timestamp to a JS Date. No timestamp yet = "just now".
+      // ** toDate() converts the Firestore Timestamp to a JS Date. No timestamp yet = "just now".
       node.querySelector('.comment-meta').textContent = `${data.userName} · ${date}`; // "Name · date"
       node.querySelector('.comment-text').textContent = data.text; // The comment text
       node.querySelector('.comment-text').textContent = data.text; // (duplicate line; safe to delete one)
@@ -415,7 +425,7 @@ async function displayComments() {
         deleteBtn.classList.remove('d-none');
         deleteBtn.addEventListener('click', async () => {
           if (confirm('Delete this?')) {
-            await deleteDoc(ref); // 🔥 DELETE this comment/reply document (rules enforce ownership)
+            await deleteDoc(ref); // ** (delete) this comment/reply document (rules enforce ownership)
             displayComments(); // Redraw the whole list
           }
         });
@@ -434,7 +444,7 @@ async function displayComments() {
       });
       replyForm.addEventListener('submit', (event) => {
         event.preventDefault(); // Stop a page reload
-        submitReply(id, replyInput.value); // 🔥 Save a reply whose parentID = this id
+        submitReply(id, replyInput.value); // ** Save a reply whose parentID = this id
       });
 
       const children = (childrenByParent[id] || []).sort(
