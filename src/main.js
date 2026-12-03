@@ -29,7 +29,6 @@ let currentUser = null;
 
 // Seeds the "tips" collection with initial data if it is empty
 async function seedTips() {
-
   // Seed tips
   const tipsRef = collection(db, 'tips'); // ** Points at "tips"
   const querySnapshot = await getDocs(tipsRef);
